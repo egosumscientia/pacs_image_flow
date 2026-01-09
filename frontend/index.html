@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pacs_image_flow</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Image Processing & Automation</p>
+        <h1>pacs_image_flow</h1>
+        <p class="lead">Build multi-step pipelines, preview results, and save processed images in seconds.</p>
+      </div>
+      <div class="status" id="status">Ready</div>
+    </header>
+
+    <main class="grid">
+      <section class="panel upload">
+        <h2>1. Upload Image</h2>
+        <label class="file-card">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png" />
+          <div>
+            <strong>Select a JPEG or PNG</strong>
+            <span>Max size 10MB</span>
+          </div>
+        </label>
+        <div class="preview">
+          <div>
+            <h3>Original</h3>
+            <div class="img-frame">
+              <img id="originalPreview" alt="Original preview" />
+              <div class="img-placeholder" data-for="originalPreview">No image yet</div>
+            </div>
+          </div>
+          <div>
+            <h3>Pipeline Preview</h3>
+            <div class="img-frame">
+              <img id="processedPreview" alt="Processed preview" />
+              <div class="img-placeholder" data-for="processedPreview">No preview yet</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel builder">
+        <h2>2. Build Pipeline</h2>
+        <div class="builder-controls">
+          <select id="opSelect">
+            <option value="grayscale">Grayscale</option>
+            <option value="brightness">Brightness</option>
+            <option value="blur">Blur</option>
+            <option value="edge_detect">Edge Detect</option>
+            <option value="resize">Resize</option>
+            <option value="rotate">Rotate</option>
+            <option value="crop">Crop</option>
+          </select>
+          <button id="addOpBtn">Add Operation</button>
+        </div>
+        <div id="pipelineList" class="pipeline-list"></div>
+      </section>
+
+      <section class="panel actions">
+        <h2>3. Preview & Apply</h2>
+        <p>Run the pipeline without saving, then apply it to store the result.</p>
+        <div class="action-row">
+          <button id="previewBtn">Preview</button>
+          <button id="applyBtn" class="primary">Apply & Save</button>
+        </div>
+        <div class="result">
+          <h3>Saved Result</h3>
+          <div id="savedInfo" class="saved-info">No processed image saved yet.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
